@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.66 - 2026-09-01
+
+### 中文
+
+- 生成路径改为隐藏 Chrome/Edge 中的原版 SillyTavern 前端 `Generate()`；TUI 不再维护简化 Prompt Builder，世界书、Persona、示例对话、Prompt 顺序、正则、扩展和 token 裁剪与网页保持一致。
+- 隐藏浏览器使用临时 Profile，等待酒馆公开上下文初始化完成后才调用前端模块；TUI 退出或初始化失败时按进程树完整回收，避免残留 Chrome。
+
+### English
+
+- Generation now runs through SillyTavern's original frontend `Generate()` inside a hidden Chrome/Edge page. The simplified TUI prompt builder has been removed, keeping lorebooks, personas, examples, prompt order, regex, extensions, and token budgeting identical to the web UI.
+- The hidden browser uses a temporary profile and waits for SillyTavern's public context before importing frontend modules. Its process tree is cleaned on exit or failed initialization.
+
 ## v1.1.65 - 2026-09-01
 
 ### 中文
