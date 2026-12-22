@@ -2,7 +2,7 @@ import { app } from 'electron'
 import { execFile, spawn } from 'node:child_process'
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { delimiter, dirname, join } from 'node:path'
 import { promisify } from 'node:util'
 import { log } from './logger'
 import {
@@ -22,16 +22,21 @@ const RP_TAVERN_STDOUT_LOG = join(app.getPath('userData'), 'logs', 'rp-tavern.st
 const RP_TAVERN_STDERR_LOG = join(app.getPath('userData'), 'logs', 'rp-tavern.stderr.log')
 
 function resolveRpTavernTerminalCmd(): string | null {
-  const candidates = [
-    join(process.resourcesPath, 'tools', 'rp-tavern', 'rp-tavern-terminal.cmd'),
-    join(__dirname, '..', '..', '..', 'tools', 'rp-tavern', 'rp-tavern-terminal.cmd')
-  ]
+  const roots = [
+    process.env.RP_TAVERN_HOME,
+    process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Programs', 'rp-tavern-tui') : undefined,
+    ...(process.env.PATH ?? '').split(delimiter)
+  ].filter((root): root is string => Boolean(root))
+  const candidates = roots.flatMap((root) => [
+    join(root, 'rp-tavern-terminal.cmd'),
+    join(root, 'rp-tavern.cmd')
+  ])
   return candidates.find(existsSync) ?? null
 }
 
 async function openTavernTui(url: string): Promise<void> {
   const script = resolveRpTavernTerminalCmd()
-  if (!script) throw new Error('找不到 RP TUI 启动器；请重新安装最新版 Tran。')
+  if (!script) throw new Error('找不到独立 RP TUI。请安装 rp-tavern-tui，或通过 RP_TAVERN_HOME/PATH 指定目录。')
   await new Promise<void>((resolve, reject) => {
     // detached 为交互式 TUI 创建独立可见控制台；call 兼容带空格的安装路径，
     // /c 则保证退出 TUI 后控制台随即关闭，不残留空 cmd。
@@ -144,5 +149,12 @@ export async function configureRpTavern(installPath: string): Promise<RpTavernSt
 }
 
 export async function openRpTavern(): Promise<RpTavernOpenResult> {
+  if (!resolveRpTavernTerminalCmd()) {
+    return {
+      ok: false,
+      status: await host.getStatus(),
+      error: '请先安装独立的 rp-tavern-tui，默认目录为 %LOCALAPPDATA%\\Programs\\rp-tavern-tui。'
+    }
+  }
   return await host.open()
 }

@@ -83,7 +83,7 @@ export default function RpTavernPanel(): JSX.Element {
     <div className="h-full overflow-y-auto px-6 pb-8">
       <ToolPanelHeader
         title="RP 酒馆"
-        description="在 Tran 中启动并打开外置 SillyTavern"
+        description="启动 SillyTavern，并打开独立安装的 RP Tavern TUI"
         actions={
           <ToolPanelButton onClick={() => void refresh()} disabled={busy !== null}>
             <RefreshIcon spinning={busy === 'refresh'} />
@@ -94,7 +94,7 @@ export default function RpTavernPanel(): JSX.Element {
 
       {error ? <ToolPanelAlert tone="error">{error}</ToolPanelAlert> : null}
       {status?.installed && status.nodeCompatible && status.running ? (
-        <ToolPanelAlert tone="success">酒馆已就绪，可以直接打开 RP TUI。</ToolPanelAlert>
+        <ToolPanelAlert tone="success">酒馆服务已就绪；安装独立 RP TUI 后即可打开。</ToolPanelAlert>
       ) : null}
 
       <section className="mb-5 rounded-xl border border-border-subtle bg-bg-panel/70 p-4">
@@ -153,6 +153,13 @@ export default function RpTavernPanel(): JSX.Element {
 
       <section className="rounded-xl border border-border-subtle bg-bg-panel/40 p-4 text-xs leading-6 text-zinc-500">
         <h2 className="mb-1 text-sm font-medium text-zinc-300">首次安装说明</h2>
+        <p>
+          RP TUI 已拆为独立项目。请从{' '}
+          <a href="https://github.com/MiracleCrane/rp-tavern-tui" target="_blank" rel="noreferrer" className="text-accent hover:underline">
+            rp-tavern-tui
+          </a>{' '}
+          下载并运行 install.cmd，再使用本页入口。
+        </p>
         <p>需要先单独安装 Node.js 20+ 和 SillyTavern。推荐克隆官方 release 分支：</p>
         <code className="my-2 block overflow-x-auto rounded-md bg-black/30 px-3 py-2 text-[11px] text-zinc-300">
           git clone https://github.com/SillyTavern/SillyTavern -b release

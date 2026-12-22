@@ -3,7 +3,7 @@ import SettingText from './SettingText'
 
 /**
  * 「xhh 终端」启动卡片：弹出一个独立 cmd 窗口刷小黑盒热榜/帖子。
- * 窗口是用户自己的交互式终端（cmd /k），生命周期不挂在 Tran 上。
+ * 窗口是用户自己的交互式终端，生命周期不挂在 Tran 上。
  */
 export default function XhhCard(): JSX.Element {
   const [error, setError] = useState<string | null>(null)
@@ -33,7 +33,7 @@ export default function XhhCard(): JSX.Element {
         </div>
       </div>
       <SettingText className="mt-1">
-        {'在终端里纯文本刷小黑盒（热榜/帖子/评论），界面看起来像普通命令行输出。\n数据走你已登录的 Chrome，不另起浏览器。打开后输入 `xhh feed` 刷热榜、`xhh post <id>` 看帖子。'}
+        {'在终端里纯文本刷小黑盒（热榜/帖子/评论），界面看起来像普通命令行输出。\n数据走你已登录的 Chrome，不另起浏览器。xhh 采用独立安装，多个 Tran 版本共用同一份工具。'}
       </SettingText>
       {error && (
         <SettingText className="mt-2 text-amber-300">{`启动失败：${error}`}</SettingText>

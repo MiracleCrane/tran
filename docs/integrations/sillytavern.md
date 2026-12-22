@@ -1,10 +1,11 @@
 # SillyTavern（RP 酒馆）集成
 
-Tran 的 RP 酒馆功能由外置 SillyTavern 后端和终端 TUI 组成：Tran 负责检测安装、启动后端并打开 TUI，不接管模型密钥和复杂设定。
+Tran 的 RP 酒馆功能由外置 SillyTavern 后端和独立的 [RP Tavern TUI](https://github.com/MiracleCrane/rp-tavern-tui) 组成：Tran 负责检测安装、启动后端并打开独立 TUI，不接管模型密钥和复杂设定。
 
 ## 前置条件
 
 - Windows 已安装 Node.js 20 或更高版本。
+- 已安装独立 `rp-tavern-tui`：在其仓库运行 `install.cmd`，默认安装到 `%LOCALAPPDATA%\Programs\rp-tavern-tui`。Tran 依次通过 `RP_TAVERN_HOME`、默认安装目录、PATH 查找启动器。
 - 已安装 SillyTavern，推荐使用官方 release 分支：
 
   ```powershell
@@ -25,6 +26,10 @@ TUI 支持 Enter 发送、Shift+Enter 换行、F2 AI 帮答、F3 续写、F4 重
 
 首次安装依赖时启动可能较慢，Tran 最多等待三分钟。启动输出保存在 Tran userData 的 `logs/rp-tavern.stdout.log` 和 `logs/rp-tavern.stderr.log`。
 
+不通过 Tran 时，可以直接执行独立仓库的 `rp-tavern.cmd --configure <SillyTavern目录>`，
+然后运行 `rp-tavern.cmd`。独立启动器的配置和服务日志在 `%LOCALAPPDATA%\rp-tavern`，
+与 Tran 自身的后端目录设置分别保存，角色和聊天数据仍共用原 SillyTavern 安装。
+
 ## 配置归属
 
 - API Key、连接配置、模型和 Prompt 由 SillyTavern 管理。
@@ -36,6 +41,7 @@ TUI 支持 Enter 发送、Shift+Enter 换行、F2 AI 帮答、F3 续写、F4 重
 ## 边界与维护
 
 - SillyTavern 不会被打进 Tran 安装包，Tran 也不会修改它的源码。
+- RP Tavern TUI 源码已从 `tools/rp-tavern` 拆出，新的 Tran 构建不再打包客户端；已发布的旧安装包保持原行为。
 - Tran 不包含 `SillyTavernBridge`、AWS 桥、LiteLLM、Python 自动路由或额外 PowerShell 常驻脚本。
 - 依赖准备阶段的 cmd 进程会在 npm 完成后退出；酒馆运行期间只有隐藏的 Node 服务和用户主动打开的 TUI 窗口。
 - Tran 不自动执行 `git pull`，酒馆更新由用户或 SillyTavern Launcher 完成。

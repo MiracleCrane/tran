@@ -63,10 +63,10 @@ def _cache_image(url: str, no: int) -> str:
 
 
 def _open_image_viewer(path: str) -> None:
-    """复用 xhh 的 WPF 查看窗（独立进程，不阻塞终端）。"""
+    """打开 xtw 自带的 WPF 查看窗（独立进程，不阻塞终端）。"""
     import subprocess
 
-    viewer = Path(__file__).parent.parent / "xhh" / "show-image.ps1"
+    viewer = Path(__file__).with_name("show-image.ps1")
     subprocess.run(
         ["powershell", "-NoProfile", "-Command",
          "Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | "
